@@ -38,7 +38,7 @@
     <h2>Only My Favorite Person 🔒❤️</h2>
     <p>Type our special date (Hint: <b>0103</b>)</p>
     <input type="text" id="pass-input" placeholder="0103" />
-    <button type="button" class="btn" onclick="unlockSite()">Unlock My Heart 🗝️</button>
+    <button type="button" class="btn" onclick="var v=document.getElementById('pass-input').value.trim(); if(v=='0103'||v=='103'){document.getElementById('lock-screen').style.display='none';document.getElementById('main-content').style.display='block';}else{document.getElementById('error-msg').style.display='block';}">Unlock My Heart 🗝️</button>
     <p id="error-msg">Wrong date! Try 0103 my love 😘</p>
   </div>
 
@@ -67,19 +67,19 @@
     <section>
       <h2>Tap Each Card to Read 🃏✨</h2>
       <div class="card-grid">
-        <div class="flip-card" onclick="toggleCard(this)"><div class="card-front"><img src="Bear-work.gif" /><b>Your Strength 💪</b></div><div class="card-back">You work so hard every single day without complaining. I am so proud of you! 👑❤️</div></div>
-        <div class="flip-card" onclick="toggleCard(this)"><div class="card-front"><img src="Bear-short.gif" /><b>Your Height 🤏</b></div><div class="card-back">You are tiny, yet you take up 100% of the space inside my heart! 🫀😂</div></div>
-        <div class="flip-card" onclick="toggleCard(this)"><div class="card-front"><span style="font-size:2.2rem;">🍯</span><b>Your Sweetness 🥰</b></div><div class="card-back">One gentle word from you takes away all my stress instantly. 🕊️💖</div></div>
-        <div class="flip-card" onclick="toggleCard(this)"><div class="card-front"><span style="font-size:2.2rem;">🛌</span><b>Your Naps 😴</b></div><div class="card-back">You act like a giant boss all day, then turn into a sleepy baby at night! 👶💤</div></div>
+        <div class="flip-card" onclick="var f=this.children[0],b=this.children[1];f.style.display=b.style.display=='block'?'block':'none';b.style.display=b.style.display=='block'?'none':'block';"><div class="card-front"><img src="Bear-work.gif" /><b>Your Strength 💪</b></div><div class="card-back">You work so hard every single day without complaining. I am so proud of you! 👑❤️</div></div>
+        <div class="flip-card" onclick="var f=this.children[0],b=this.children[1];f.style.display=b.style.display=='block'?'block':'none';b.style.display=b.style.display=='block'?'none':'block';"><div class="card-front"><img src="Bear-short.gif" /><b>Your Height 🤏</b></div><div class="card-back">You are tiny, yet you take up 100% of the space inside my heart! 🫀😂</div></div>
+        <div class="flip-card" onclick="var f=this.children[0],b=this.children[1];f.style.display=b.style.display=='block'?'block':'none';b.style.display=b.style.display=='block'?'none':'block';"><div class="card-front"><span style="font-size:2.2rem;">🍯</span><b>Your Sweetness 🥰</b></div><div class="card-back">One gentle word from you takes away all my stress instantly. 🕊️💖</div></div>
+        <div class="flip-card" onclick="var f=this.children[0],b=this.children[1];f.style.display=b.style.display=='block'?'block':'none';b.style.display=b.style.display=='block'?'none':'block';"><div class="card-front"><span style="font-size:2.2rem;">🛌</span><b>Your Naps 😴</b></div><div class="card-back">You act like a giant boss all day, then turn into a sleepy baby at night! 👶💤</div></div>
       </div>
     </section>
 
     <section>
       <h2>Your Anniversary Coupons 🎟️🎁</h2>
       <img src="Bear-eat.gif" alt="Eating Bears" class="bear-gif" />
-      <div class="coupon"><div><b>🍟 Free Food Stealing Pass</b><br><small>Eat 70% of my plate with zero complaints.</small></div><button type="button" onclick="claimCoupon(this)">Claim</button></div>
-      <div class="coupon"><div><b>🫂 Tight Hug & Kiss</b><br><small>Unlimited uses whenever you miss my touch.</small></div><button type="button" onclick="claimCoupon(this)">Claim</button></div>
-      <div class="coupon"><div><b>🛌 No-Work Nap Day</b><br><small>You rest like a queen while I handle everything.</small></div><button type="button" onclick="claimCoupon(this)">Claim</button></div>
+      <div class="coupon"><div><b>🍟 Free Food Stealing Pass</b><br><small>Eat 70% of my plate with zero complaints.</small></div><button type="button" onclick="this.innerText='Claimed! ✅';this.style.background='#10B981';alert('Coupon claimed! Send me a screenshot 😘❤️');">Claim</button></div>
+      <div class="coupon"><div><b>🫂 Tight Hug & Kiss</b><br><small>Unlimited uses whenever you miss my touch.</small></div><button type="button" onclick="this.innerText='Claimed! ✅';this.style.background='#10B981';alert('Coupon claimed! Send me a screenshot 😘❤️');">Claim</button></div>
+      <div class="coupon"><div><b>🛌 No-Work Nap Day</b><br><small>You rest like a queen while I handle everything.</small></div><button type="button" onclick="this.innerText='Claimed! ✅';this.style.background='#10B981';alert('Coupon claimed! Send me a screenshot 😘❤️');">Claim</button></div>
     </section>
 
     <section>
@@ -97,39 +97,11 @@
       <img src="Bear-kiss.gif" alt="Kissing Bears" class="bear-gif" />
       <h2>Will YOU be my PRINCESS FOREVER? 👑💍❤️</h2>
       <div class="btn-group">
-        <button type="button" class="btn" id="yes-btn" onclick="sayYes()">YES! 🥰</button>
-        <button type="button" class="btn" id="no-btn" onclick="moveNo()">No 😜</button>
+        <button type="button" class="btn" id="yes-btn" onclick="document.getElementById('yes-response').style.display='block';document.getElementById('no-btn').style.display='none';">YES! 🥰</button>
+        <button type="button" class="btn" id="no-btn" onclick="this.style.transform='translate('+(Math.random()*120-60)+'px,'+(Math.random()*60-30)+'px)';">No 😜</button>
       </div>
       <p id="yes-response" style="display:none; color:#FDA4AF; font-weight:bold; margin-top:15px;">I knew it! Locked in forever, no refunds! 🔒❤️😘</p>
     </section>
   </div>
-
-  <script>
-    function unlockSite() {
-      var val = document.getElementById('pass-input').value.replace(/\s+/g, '').toLowerCase();
-      if (val === '0103' || val === '103' || val === 'march1') {
-        document.getElementById('lock-screen').style.display = 'none';
-        document.getElementById('main-content').style.display = 'block';
-      } else {
-        document.getElementById('error-msg').style.display = 'block';
-      }
-    }
-    var startDate = new Date("March 1, 2026 00:00:00").getTime();
-    setInterval(function() {
-      var diff = Math.abs(new Date().getTime() - startDate);
-      document.getElementById("days").innerText = Math.floor(diff / 86400000);
-      document.getElementById("hours").innerText = Math.floor((diff % 86400000) / 3600000);
-      document.getElementById("minutes").innerText = Math.floor((diff % 3600000) / 60000);
-      document.getElementById("seconds").innerText = Math.floor((diff % 60000) / 1000);
-    }, 1000);
-    function toggleCard(card) {
-      var f = card.querySelector('.card-front'), b = card.querySelector('.card-back');
-      f.style.display = (b.style.display === 'block') ? 'block' : 'none';
-      b.style.display = (b.style.display === 'block') ? 'none' : 'block';
-    }
-    function claimCoupon(btn) { btn.innerText = "Claimed! ✅"; btn.style.background = "#10B981"; alert("Coupon claimed! Send me a screenshot to redeem it 😘❤️"); }
-    function moveNo() { var b = document.getElementById('no-btn'); b.style.transform = "translate(" + (Math.random()*120-60) + "px," + (Math.random()*60-30) + "px)"; }
-    function sayYes() { document.getElementById('yes-response').style.display = 'block'; document.getElementById('no-btn').style.display = 'none'; }
-  </script>
 </body>
 </html>
