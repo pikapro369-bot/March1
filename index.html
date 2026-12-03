@@ -106,9 +106,9 @@
     <section>
       <img src="Bear-kiss.gif" alt="Kissing Bears" class="bear-gif" />
             
-      <h2>Will YOU be my PRINCESS FOREVER? 👑💍❤️</h2>
+            <h2>Will YOU be my PRINCESS FOREVER? 👑💍❤️</h2>
       <div class="btn-group">
-        <button type="button" class="btn" id="yes-btn" onclick="document.getElementById('yes-response').style.display='block';document.getElementById('no-btn').style.display='none';">YES! 🥰</button>
+        <button type="button" class="btn" id="yes-btn" onclick="document.getElementById('yes-response').style.display='block';document.getElementById('no-btn').style.display='none';for(var i=0;i<45;i++){var h=document.createElement('div');h.innerText=['❤️','💖','🌹','✨','👑'][i%5];h.style.cssText='position:fixed;top:-30px;left:'+Math.random()*100+'vw;font-size:'+(20+Math.random()*18)+'px;z-index:9999;pointer-events:none;transition:transform '+(2.5+Math.random()*2)+'s linear,opacity 3s;';document.body.appendChild(h);setTimeout((function(el){return function(){el.style.transform='translateY(110vh) rotate(360deg)';el.style.opacity='0';};})(h),50);}">YES! 🥰</button>
         <button type="button" class="btn" id="no-btn" onclick="this.style.transform='translate('+(Math.random()*120-60)+'px,'+(Math.random()*60-30)+'px)';">No 😜</button>
       </div>
       <p id="yes-response" style="display:none; color:#FDA4AF; font-weight:bold; margin-top:15px;">I knew it! Locked in forever, no refunds! 🔒❤️😘</p>
@@ -116,4 +116,5 @@
   </div>
 </body>
 </html>
+
 
