@@ -31,12 +31,12 @@
     .btn-group { position: relative; height: 80px; display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 12px; }
     #no-btn { background: #3F2E35; position: relative; }
   </style>
-</head>
-<body>
-    <audio id="bg-music" src="song.mp3" loop></audio>
-  <button type="button" id="music-btn" style="position:fixed;top:14px;right:14px;z-index:5000;background:#E11D48;color:#FFF;border:1px solid #F4C2C2;padding:8px 14px;border-radius:20px;font-weight:bold;display:none;" onclick="var a=document.getElementById('bg-music');if(a.paused){a.play();this.innerText='🎵 Pause';}else{a.pause();this.innerText='🔇 Play';}">🎵 Pause</button>
+   </head>
+    <body>
    <div id="lock-screen">
-    <img src="Bear-lock.gif" alt="Sleeping Bears" />
+     <audio id="bg-music" src="song.mp3" loop></audio>
+     <button type="button" class="btn" onclick="var v=document.getElementById('pass-input').value.trim(); if(v=='0103'||v=='103'){document.getElementById('lock-screen').style.display='none';document.getElementById('main-content').style.display='block';document.getElementById('music-btn').style.display='block';document.getElementById('bg-music').play();}else{document.getElementById('error-msg').style.display='block';}">Unlock My Heart 🗝️</button>
+       <img src="Bear-lock.gif" alt="Sleeping Bears" />
     <h2>Only My Favorite Person 🔒❤️</h2>
     <p>Type our special date (Hint: <b>0103</b>)</p>
     <input type="text" id="pass-input" placeholder="0103" />
