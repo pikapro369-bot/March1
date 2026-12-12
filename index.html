@@ -1,151 +1,331 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffe4ec">
-  <title>Our Special Day ❤️</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1 Year of Us ❤️ March 1</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { background: radial-gradient(circle at top, #240B15, #0D0609 80%); color: #F8E8EE; line-height: 1.5; min-height: 100vh; overflow-x: hidden; }
+    h1, h2, h3 { color: #F4C2C2; margin-bottom: 10px; }
+
+    @keyframes floatBtn {
+      0%, 100% { transform: translateY(0px); box-shadow: 0 4px 15px rgba(225,29,72,0.5); }
+      50% { transform: translateY(-6px); box-shadow: 0 10px 22px rgba(225,29,72,0.85); }
+    }
+    @keyframes pulseLock {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(225,29,72,0.4); }
+      50% { transform: scale(1.04); box-shadow: 0 0 35px rgba(225,29,72,0.85); }
+    }
+    @keyframes textFade {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatPhoto {
+      0%, 100% { transform: translateY(0px); box-shadow: 0 0 18px rgba(225, 29, 72, 0.55), 0 0 6px #F4C2C2; }
+      50% { transform: translateY(-8px); box-shadow: 0 14px 32px rgba(225, 29, 72, 0.9), 0 0 14px #FDA4AF; }
+    }
+    @keyframes cardFlip {
+      0% { transform: perspective(600px) rotateY(90deg) scale(0.95); opacity: 0.2; }
+      100% { transform: perspective(600px) rotateY(0deg) scale(1); opacity: 1; }
+    }
+
+    #lock-screen { position: fixed; inset: 0; background: #14070D; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+    #lock-screen img { width: 160px; border-radius: 20px; border: 2px solid #F4C2C2; margin-bottom: 14px; animation: pulseLock 3s ease-in-out infinite; }
+    #pass-input { background: #261019; color: #FFF; padding: 12px; font-size: 1.1rem; border: 1px solid #E11D48; border-radius: 12px; text-align: center; margin: 12px 0; width: 210px; letter-spacing: 6px; font-weight: bold; outline: none; }
+    #pass-input:focus { border-color: #FDA4AF; box-shadow: 0 0 12px rgba(225,29,72,0.6); }
+    .btn { background: #E11D48; color: #FFF; border: none; padding: 12px 26px; font-size: 1rem; border-radius: 25px; font-weight: bold; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .btn:active { transform: scale(0.96); }
+    #error-msg { color: #FB7185; margin-top: 10px; display: none; }
+
+    #music-btn { position: fixed; top: 14px; right: 14px; z-index: 5000; background: #1C0C13; color: #FFF; border: 1px solid #F4C2C2; padding: 8px 14px 11px; border-radius: 16px; font-weight: bold; display: none; overflow: hidden; min-width: 105px; cursor: pointer; animation: floatBtn 2.5s ease-in-out infinite; }
+
+    #main-content { display: none; max-width: 480px; margin: 0 auto; padding: 18px; text-align: center; }
+    section { background: #1C0C13; border: 1px solid rgba(244,194,194,0.25); border-radius: 22px; padding: 22px 16px; margin-bottom: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.6); opacity: 0; transform: translateY(35px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+    section.show { opacity: 1; transform: translateY(0); }
+
+    .bear-gif { width: 155px; border-radius: 16px; border: 1px solid #F4C2C2; margin: 10px auto; display: block; }
+    .ai-photo { width: 100%; max-width: 320px; border-radius: 18px; border: 2px solid #FDA4AF; margin: 16px auto; display: block; animation: floatPhoto 3.5s ease-in-out infinite; }
+    .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+    .time-box { background: #2B111C; padding: 8px 4px; border-radius: 12px; border: 1px solid #E11D48; }
+    .time-box span { display: block; font-size: 1.3rem; font-weight: bold; color: #FDA4AF; }
+
+    .timeline-item { background: #14080D; border-left: 3px solid #E11D48; border-radius: 0 12px 12px 0; padding: 12px 14px; margin-bottom: 10px; text-align: left; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+    .timeline-item h3 { font-size: 1rem; margin-bottom: 4px; color: #FDA4AF; }
+    .timeline-item p { font-size: 0.9rem; color: #E2CFD6; }
+
+    .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .flip-card { background: #261019; border: 1px solid #F4C2C2; border-radius: 15px; padding: 14px 10px; min-height: 145px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.4); user-select: none; }
+    .card-front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .flip-card img { width: 65px; border-radius: 10px; }
+    .card-back { display: none; font-size: 0.88rem; color: #FFF; line-height: 1.4; }
+
+    .coupon { background: #261019; border: 1px dashed #F4C2C2; border-radius: 14px; padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+    .coupon button { background: #E11D48; color: #FFF; border: none; padding: 8px 12px; border-radius: 12px; font-weight: bold; margin-left: 8px; cursor: pointer; white-space: nowrap; transition: background 0.3s ease; }
+
+    .letter-text { text-align: left; background: #14080D; padding: 16px; border-radius: 14px; border: 1px solid rgba(244,194,194,0.2); line-height: 1.65; }
+    .btn-group { position: relative; height: 90px; display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 12px; }
+    #no-btn { background: #3F2E35; position: relative; transition: transform 0.22s ease-out; }
+
+    .signature { text-align: right; padding-right: 10px; color: #F4C2C2; font-size: 1.18rem; font-weight: bold; letter-spacing: 2px; margin: 12px 0 28px; text-shadow: 0 0 10px rgba(225,29,72,0.85), 0 0 20px rgba(253,164,175,0.45); }
+  </style>
 </head>
 <body>
 
-  <div id="lock-screen" class="lock-screen">
-    <div class="lock-card">
-      <div class="lock-heart">❤️</div>
-      <h1>Just for You</h1>
-      <p>Enter our special date to unlock your surprise.</p>
-      <form id="password-form">
-        <input
-          id="password-input"
-          type="password"
-          placeholder="Enter our secret code"
-          autocomplete="off"
-          required
-        >
-        <button type="submit">Unlock ❤️</button>
-        <p id="password-error" class="error"></p>
-      </form>
+  <audio id="bg-music" src="song.mp3" loop ontimeupdate="if(this.duration)document.getElementById('prog-line').style.width=(this.currentTime/this.duration*100)+'%';"></audio>
+  <button type="button" id="music-btn" onclick="toggleMusic()">
+    <span id="m-txt">🎵 Pause</span>
+    <div style="position:absolute;bottom:0;left:0;width:100%;height:3px;background:rgba(255,255,255,0.15);">
+      <div id="prog-line" style="height:100%;width:0%;background:#FDA4AF;box-shadow:0 0 8px #E11D48,0 0 12px #FFF;transition:width 0.25s linear;"></div>
     </div>
-  </div>
-
-  <main id="main-content" hidden>
-    <header class="hero">
-      <p class="eyebrow">A little surprise for you</p>
-      <h1>Happy Anniversary, My Love ❤️</h1>
-      <p>Every moment with you is my favourite memory.</p>
-      <a href="#memories" class="primary-link">Explore Our Memories ↓</a>
-    </header>
-
-    <section class="timer-section">
-      <h2>Our Special Moments</h2>
-      <p>Every second with you is precious.</p>
-      <div id="timer" class="timer">Loading...</div>
-    </section>
-
-    <section id="memories" class="section">
-      <h2>Our Little World 🧸</h2>
-      <div class="memory-grid">
-        <article class="memory-card">
-          <img src="Bear-lock.gif" alt="Cute bear">
-          <h3>Our Love</h3>
-          <p>Locked in love, forever.</p>
-        </article>
-        <article class="memory-card">
-          <img src="Bear-hug.gif" alt="Bears hugging">
-          <h3>Our Hugs</h3>
-          <p>Your hugs are my favourite place.</p>
-        </article>
-        <article class="memory-card">
-          <img src="Bear-work.gif" alt="Cute bear working">
-          <h3>Our Efforts</h3>
-          <p>Always choosing each other.</p>
-        </article>
-        <article class="memory-card">
-          <img src="Bear-short.gif" alt="Cute bear">
-          <h3>Our Cuteness</h3>
-          <p>Forever silly, forever us.</p>
-        </article>
-        <article class="memory-card">
-          <img src="Bear-eat.gif" alt="Cute bears eating">
-          <h3>Our Little Dates</h3>
-          <p>Making memories in the simplest moments.</p>
-        </article>
-        <article class="memory-card">
-          <img src="Bear-kiss.gif" alt="Cute bears kissing">
-          <h3>Our Kisses</h3>
-          <p>Sending you a million kisses.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>Our Beautiful Memories 📸</h2>
-      <div class="photo-grid">
-        <img src="ai-pic-1.jpg" alt="Our memory one" class="photo">
-        <img src="ai-pif-2.jpg" alt="Our memory two" class="photo">
-      </div>
-    </section>
-
-    <section class="section love-letter">
-      <h2>To My Favourite Person 💌</h2>
-      <p>
-        You make my ordinary days extraordinary.
-        Thank you for being my happiness, my comfort,
-        and my favourite person. I choose you today,
-        tomorrow, and always. ❤️
-      </p>
-    </section>
-
-    <section class="section coupons-section">
-      <h2>Love Coupons 🎟️</h2>
-      <p>Tap a coupon to redeem your little surprise!</p>
-      <div class="coupon-grid">
-        <button class="coupon" data-coupon="A tight hug 🤗">
-          <span>🎟️</span>
-          A Tight Hug
-        </button>
-        <button class="coupon" data-coupon="A thousand kisses 💋">
-          <span>💋</span>
-          A Thousand Kisses
-        </button>
-        <button class="coupon" data-coupon="A special date 🌹">
-          <span>🌹</span>
-          A Special Date
-        </button>
-        <button class="coupon" data-coupon="Unlimited cuddles 🧸">
-          <span>🧸</span>
-          Unlimited Cuddles
-        </button>
-      </div>
-      <p id="coupon-message" aria-live="polite"></p>
-    </section>
-
-    <section class="section secret-section">
-      <button id="secret-button" class="primary-button">
-        One Last Surprise 💗
-      </button>
-      <p id="secret-message" hidden>
-        No matter what happens, my heart will always find its way to you. ❤️
-      </p>
-    </section>
-
-    <footer>
-      Made with endless love, just for you ❤️
-    </footer>
-  </main>
-
-  <button id="music-toggle" class="music-toggle" hidden>
-    🎵 Pause
   </button>
 
-  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
-
-  <div id="lightbox" class="lightbox" hidden>
-    <button id="close-lightbox" aria-label="Close image">×</button>
-    <img id="lightbox-image" src="" alt="Expanded memory">
+  <div id="lock-screen">
+    <img src="Bear-lock.gif" alt="Sleeping Bears" />
+    <h2 style="letter-spacing:1px;">A Private World For Two 🔒🌹</h2>
+    <p style="font-size:0.92rem;color:#E2CFD6;max-width:280px;">Only the girl who owns my heart holds the 4-digit key to enter... 🗝️✨</p>
+    <input type="password" id="pass-input" inputmode="numeric" maxlength="4" placeholder="• • • •" onkeydown="if(event.key==='Enter')unlockSite();" />
+    <button type="button" class="btn" onclick="unlockSite()">Unlock My Heart 🗝️</button>
+    <p id="error-msg">Wrong key, my love... think of our special day 😘❤️</p>
   </div>
 
-  <script src="script.js"></script>
+  <div id="main-content">
+
+    <section>
+      <img src="Bear-hug.gif" alt="Hugging Bears" class="bear-gif" />
+      <h1>Happy 1st Anniversary 🥂❤️</h1>
+      <p>365 days of loving you, my sweet tiny queen. 👑✨</p>
+      <div class="timer-grid">
+        <div class="time-box"><span id="days">365</span><small>Days</small></div>
+        <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>Mins</small></div>
+        <div class="time-box"><span id="seconds">00</span><small>Secs</small></div>
+      </div>
+
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(244,194,194,0.2);">
+        <button type="button" class="btn" style="font-size:0.88rem;padding:9px 18px;" onclick="nextReason()">Tap for a Reason I Love You 🦋</button>
+        <p id="r-box" style="display:none;margin-top:12px;padding:10px 14px;background:#14080D;border-radius:12px;border:1px solid #E11D48;color:#FDA4AF;font-size:0.9rem;font-weight:500;"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Our Little Story 📖💞</h2>
+      <img src="ai-pic-1.jpg" alt="Our AI Photo 1" class="ai-photo" style="cursor:pointer;" onclick="window.tc=(window.tc||0)+1;if(window.tc===3){document.getElementById('pic-secret').style.display='block';}" />
+      <p id="pic-secret" style="display:none;margin:10px 0;padding:10px;background:#261019;border:1px dashed #FDA4AF;border-radius:12px;color:#FDA4AF;font-size:0.88rem;">
+        <b>🤫 Secret Unlocked:</b> Counting down the days until this beach photo becomes real life. 🇮🇳✈️🇭🇰❤️
+      </p>
+      <p style="font-size:0.88rem; margin-bottom:14px; color:#F4C2C2;"><i>"I love how you stand behind me because it shows you trust me to protect you forever." 🛡️❤️</i></p>
+
+      <div class="timeline-item">
+        <h3>March 1 – Day One 🌟</h3>
+        <p>The day everything changed. My heart quietly chose you, and life became warmer. 🏡</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Late Night Talks 🌙📱</h3>
+        <p>One hour with you always feels like just one short minute. ⏳</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Today – 1 Complete Year 💍</h3>
+        <p>365 days later, my heart still chooses you every single day. 🔒</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Tap Each Card to Read 🃏✨</h2>
+      <div class="card-grid">
+        <div class="flip-card" onclick="flip(this)">
+          <div class="card-front">
+            <img src="Bear-work.gif" alt="Working Bear" />
+            <b>Your Strength 💪</b>
+          </div>
+          <div class="card-back">You work so hard every single day without complaining. I am so proud of you! 👑❤️</div>
+        </div>
+        <div class="flip-card" onclick="flip(this)">
+          <div class="card-front">
+            <img src="Bear-short.gif" alt="Short Bear" />
+            <b>Your Height 🤏</b>
+          </div>
+          <div class="card-back">You are tiny, yet you take up 100% of the space inside my heart! 🫀😂</div>
+        </div>
+        <div class="flip-card" onclick="flip(this)">
+          <div class="card-front">
+            <span style="font-size:2.2rem;">🍯</span>
+            <b>Your Sweetness 🥰</b>
+          </div>
+          <div class="card-back">One gentle word from you takes away all my stress instantly. 🕊️💖</div>
+        </div>
+        <div class="flip-card" onclick="flip(this)">
+          <div class="card-front">
+            <span style="font-size:2.2rem;">🛌</span>
+            <b>Your Naps 😴</b>
+          </div>
+          <div class="card-back">You act like a giant boss all day, then turn into a sleepy baby at night! 👶💤</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Your Anniversary Coupons 🎟️🎁</h2>
+      <img src="Bear-eat.gif" alt="Eating Bears" class="bear-gif" />
+      <div class="coupon">
+        <div><b>🍟 Free Food Stealing Pass</b><br><small>Eat 70% of my plate with zero complaints.</small></div>
+        <button type="button" onclick="claimCoupon(this)">Claim</button>
+      </div>
+      <div class="coupon">
+        <div><b>🫂 Tight Hug &amp; Kiss</b><br><small>Unlimited uses whenever you miss my touch.</small></div>
+        <button type="button" onclick="claimCoupon(this)">Claim</button>
+      </div>
+      <div class="coupon">
+        <div><b>🛌 No-Work Nap Day</b><br><small>You rest like a queen while I handle everything.</small></div>
+        <button type="button" onclick="claimCoupon(this)">Claim</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>For My Tiny Queen 💌🔥</h2>
+      <img src="ai-pic-2.jpg" alt="Our AI Photo 2" class="ai-photo" />
+      <div class="letter-text">
+        <p>My Love,</p><br>
+        <p>In a big world that moves too fast, I found a gentle love that will last. You hold my hand, my heart feels light, and with you beside me, everything is right. 🏡❤️</p><br>
+        <p>I do not need loud words to prove my LOVE,<br>
+YOU are my BUTTERFLY sent from up above.. 🦋✨<br>
+Every beat inside my chest calls out your name,<br>
+Without your SWEET SMILE, nothing feels the same.. 🌸💜<br>
+Hold onto my heart and I'll never let U go,<br>
+I LOVE YOU much deeper than words can ever show.. 😉💗🌹</p><br>
+        <p style="color:#FDA4AF;"><b>Happy 1st Anniversary. My whole heart belongs only to you. 🫀🔒♾️</b></p>
+      </div>
+    </section>
+
+    <section>
+      <img src="Bear-kiss.gif" alt="Kissing Bears" class="bear-gif" />
+      <h2>Will YOU be my PRINCESS FOREVER? 👑💍❤️</h2>
+      <div class="btn-group">
+        <button type="button" class="btn" id="yes-btn" onclick="triggerProposal()">YES! 🥰</button>
+        <button type="button" class="btn" id="no-btn" onmouseover="dodgeNo(this)" onclick="dodgeNo(this)">No 😜</button>
+      </div>
+      <p id="yes-response" style="display:none; color:#FDA4AF; font-weight:bold; margin-top:15px;">I knew it! Locked in forever, no refunds! 🔒❤️😘</p>
+    </section>
+
+    <p class="signature">~ K♡F.. 🌹</p>
+
+  </div>
+
+  <script>
+    function unlockSite() {
+      var v = document.getElementById('pass-input').value.trim();
+      if (v === '0103' || v === '103') {
+        document.getElementById('lock-screen').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+        document.getElementById('music-btn').style.display = 'block';
+        var audio = document.getElementById('bg-music');
+        audio.play().catch(function() {
+          document.getElementById('m-txt').innerText = '🔇 Play';
+        });
+        updateTimer();
+        setInterval(updateTimer, 1000);
+      } else {
+        var e = document.getElementById('error-msg');
+        e.style.display = 'block';
+        e.style.animation = 'none';
+        e.offsetHeight;
+        e.style.animation = 'textFade 0.4s ease';
+      }
+    }
+
+    function updateTimer() {
+      var d = Math.abs(Date.now() - 1740767400000);
+      document.getElementById('days').innerText = Math.floor(d / 86400000);
+      document.getElementById('hours').innerText = String(Math.floor((d % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('minutes').innerText = String(Math.floor((d % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('seconds').innerText = String(Math.floor((d % 60000) / 1000)).padStart(2, '0');
+    }
+
+    function toggleMusic() {
+      var a = document.getElementById('bg-music');
+      if (a.paused) {
+        a.play();
+        document.getElementById('m-txt').innerText = '🎵 Pause';
+      } else {
+        a.pause();
+        document.getElementById('m-txt').innerText = '🔇 Play';
+      }
+    }
+
+    var reasonIdx = 0;
+    var reasons = [
+      '1. Your gentle voice calms my whole mind instantly. 🎶💖',
+      '2. You work so hard every day without complaining. 💪👑',
+      '3. You are tiny, yet you own 100% of my heart. 🤏🫀',
+      '4. Even 4,300 km away, you feel right next to me. 🌍❤️',
+      '5. Your sleepy voice at night is my favorite sound. 🌙😴',
+      '6. One smile from you fixes my worst days. 🌸✨',
+      '7. You trust me to protect you and lead us. 🛡️💞',
+      '8. Talking to you feels like coming home. 🏡🔒',
+      '9. You are my butterfly sent from up above. 🦋💫',
+      '10. Every single day, my heart chooses you again. ♾️❤️'
+    ];
+    function nextReason() {
+      var el = document.getElementById('r-box');
+      el.style.display = 'block';
+      el.style.animation = 'none';
+      el.offsetHeight;
+      el.style.animation = 'textFade 0.35s ease';
+      el.innerText = reasons[reasonIdx];
+      reasonIdx = (reasonIdx + 1) % reasons.length;
+    }
+
+    function flip(c) {
+      c.style.animation = 'none';
+      c.offsetHeight;
+      c.style.animation = 'cardFlip 0.45s ease-out';
+      var f = c.children[0];
+      var b = c.children[1];
+      var showBack = b.style.display !== 'block';
+      f.style.display = showBack ? 'none' : 'flex';
+      b.style.display = showBack ? 'block' : 'none';
+    }
+
+    function claimCoupon(btn) {
+      btn.innerText = 'Claimed! ✅';
+      btn.style.background = '#10B981';
+      alert('Coupon claimed! Send me a screenshot 😘❤️');
+    }
+
+    function dodgeNo(btn) {
+      var x = Math.floor(Math.random() * 160) - 80;
+      var y = Math.floor(Math.random() * 80) - 40;
+      btn.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    }
+
+    function triggerProposal() {
+      document.getElementById('yes-response').style.display = 'block';
+      document.getElementById('no-btn').style.display = 'none';
+      var emojis = ['❤️', '💖', '🌹', '✨', '👑'];
+      for (var i = 0; i < 45; i++) {
+        var h = document.createElement('div');
+        h.innerText = emojis[i % 5];
+        var dur = (2.5 + Math.random() * 2).toFixed(2);
+        h.style.cssText = 'position:fixed;top:-35px;left:' + (Math.random() * 96) + 'vw;font-size:' + (20 + Math.random() * 18) + 'px;z-index:9999;pointer-events:none;transition:transform ' + dur + 's linear,opacity ' + dur + 's ease-in;';
+        document.body.appendChild(h);
+        (function(el) {
+          setTimeout(function() {
+            el.style.transform = 'translateY(110vh) rotate(360deg)';
+            el.style.opacity = '0';
+          }, 50);
+          setTimeout(function() {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 4600);
+        })(h);
+      }
+    }
+
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) entry.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('section').forEach(function(s) { obs.observe(s); });
+  </script>
 </body>
 </html>
